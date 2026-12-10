@@ -35,7 +35,6 @@ import java.util.regex.Pattern;
 
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.SubnodeConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang3.StringUtils;
 import org.goobi.beans.Step;
 import org.goobi.production.enums.PluginGuiType;
@@ -50,6 +49,7 @@ import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.Helper;
 import de.sub.goobi.helper.StorageProvider;
 import de.sub.goobi.helper.StorageProviderInterface;
@@ -106,7 +106,7 @@ public class MarcexportStepPlugin implements IStepPluginVersion2 {
         this.step = step;
 
         SubnodeConfiguration myconfig = ConfigPlugins.getProjectAndStepConfig(title, step);
-        myconfig.setExpressionEngine(new XPathExpressionEngine());
+        myconfig.setExpressionEngine(new SafeXPathExpressionEngine());
 
         exportFolder = myconfig.getString("/exportFolder");
         if (!exportFolder.endsWith("/")) {
